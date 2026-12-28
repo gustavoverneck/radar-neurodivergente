@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Neurodivergente — Teste Cotidiano de Traços do Espectro Autista</title>
+  <meta name="description" content="Um teste leve, acolhedor e baseado em dimensões da psicologia para explorar traços do espectro autista em situações reais do dia a dia — com radar visual e resultado bem-humorado." />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Radar Neurodivergente — Qual é o seu perfil no espectro cotidiano?" />
+  <meta property="og:description" content="20 situações reais do dia a dia baseadas em dimensões da psicologia. Descubra seu gráfico radar e seu arquétipo (com humor e zero diagnóstico de internet)." />
+  <meta name="theme-color" content="#5b5ce6" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btn-home" aria-label="Voltar para o início">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Radar Neurodivergente</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-info" aria-label="Sobre a base psicológica" title="Sobre a base psicológica">
+          <span aria-hidden="true">🧠</span>
+          <span class="btn-label">Base psicológica</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Alternar modo claro e escuro" title="Alternar conforto visual (claro/escuro)">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="btn-label" id="theme-label">Modo calmo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TELA INICIAL -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="card hero-card">
+        <div class="pill-badge">✨ 20 situações reais • ~3 minutos • Gráfico Radar</div>
+
+        <h1 id="intro-title" class="hero-title">
+          O seu cérebro roda no <span class="gradient-text">modo padrão</span> ou tem recursos secretos?
+        </h1>
+
+        <p class="hero-subtitle">
+          Um teste interativo inspirado em dimensões estudadas pela psicologia moderna —
+          traduzido para perrengues reais do dia a dia (como ouvir o zumbido da geladeira,
+          ensaiar uma ligação no chuveiro ou virar especialista em algo às 2h da manhã).
+        </p>
+
+        <div class="axes-preview" aria-label="Dimensões avaliadas">
+          <div class="axis-chip"><span>💬</span> Comunicação &amp; Entrelinhas</div>
+          <div class="axis-chip"><span>🎧</span> Radar Sensorial</div>
+          <div class="axis-chip"><span>📅</span> Rotinas &amp; Previsibilidade</div>
+          <div class="axis-chip"><span>🔍</span> Hiperfoco &amp; Profundidade</div>
+          <div class="axis-chip"><span>🔋</span> Bateria Social &amp; Camuflagem</div>
+        </div>
+
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start">
+            Começar o teste
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Aviso amigo (e importante):</strong> Este teste foi criado com base em domínios
+          usados em instrumentos de rastreio da psicologia (como AQ, RAADS-R, CAT-Q e critérios do DSM-5-TR),
+          mas <strong>não substitui um diagnóstico clínico</strong>. O objetivo aqui é autoconhecimento,
+          identificação e boas risadas acolhedoras — sem estereótipos.
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DO QUIZ -->
+    <section id="screen-quiz" class="screen" aria-labelledby="question-text" hidden>
+      <div class="card quiz-card">
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span class="question-counter" id="question-counter">Pergunta 1 de 20</span>
+            <span class="question-tag" id="question-tag">💬 WhatsApp</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-body" id="question-body">
+          <h2 id="question-text" class="question-text"></h2>
+          <p class="question-hint" id="question-hint"></p>
+        </div>
+
+        <div class="options-grid" id="options-grid" role="radiogroup" aria-labelledby="question-text">
+          <!-- Opções inseridas via JS -->
+        </div>
+
+        <div class="quiz-footer">
+          <button type="button" class="btn btn-ghost" id="btn-prev">
+            ← Anterior
+          </button>
+          <span class="keyboard-hint">Dica: use as teclas <kbd>1</kbd> a <kbd>4</kbd> para responder rápido</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA DE RESULTADO -->
+    <section id="screen-result" class="screen" aria-labelledby="result-title" hidden>
+      <div class="card result-hero-card">
+        <div class="result-badge-row">
+          <span class="pill-badge" id="result-tier-pill">Seu Perfil no Radar</span>
+          <span class="score-pill" id="result-score-pill">0 / 60 pts</span>
+        </div>
+
+        <div class="result-emoji" id="result-emoji" aria-hidden="true">📡</div>
+        <h2 id="result-title" class="result-title"></h2>
+        <p class="result-subtitle" id="result-subtitle"></p>
+
+        <p class="result-funny" id="result-funny"></p>
+
+        <div class="fiction-box" id="fiction-box">
+          <div class="fiction-label">🎬 Seu Match na Ficção</div>
+          <div class="fiction-chars" id="fiction-chars"></div>
+          <p class="fiction-desc" id="fiction-desc"></p>
+        </div>
+
+        <div class="superpower-box" id="superpower-box">
+          <div class="superpower-label">🏆 Destaque do seu Radar</div>
+          <div class="superpower-title" id="superpower-title"></div>
+          <p class="superpower-desc" id="superpower-desc"></p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy">
+            📋 Copiar resultado pro grupo
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-download">
+            🖼️ Baixar card (PNG)
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-restart">
+            ↻ Refazer teste
+          </button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="result-grid">
+        <div class="card chart-card">
+          <h3 class="section-heading">Seu Gráfico Radar (Perfil em Picos)</h3>
+          <p class="section-sub">
+            Na psicologia atual, o espectro não é uma linha reta de "menos" para "mais" —
+            ele funciona como uma mesa de som com vários canais independentes.
+          </p>
+          <div class="radar-wrapper" id="radar-container" aria-label="Gráfico radar das 5 dimensões"></div>
+        </div>
+
+        <div class="card breakdown-card">
+          <h3 class="section-heading">Raio-X por Dimensão</h3>
+          <div class="axes-list" id="axes-breakdown"></div>
+        </div>
+      </div>
+
+      <div class="card psych-card">
+        <h3 class="section-heading">🧠 Leitura Psicológica &amp; Próximos Passos</h3>
+        <p id="result-psych-note" class="psych-note"></p>
+        <div class="psych-disclaimer">
+          <strong>Lembrete ético:</strong> Pontuar alto não significa automaticamente ser autista —
+          outros quadros como TDAH, ansiedade social, altas habilidades ou traços de alta sensibilidade
+          podem gerar pontuações semelhantes. E pontuar baixo também não invalida suas vivências.
+          Se você sentiu que essas características impactam seu bem-estar ou despertaram curiosidade genuína,
+          vale conversar com um(a) <strong>psicólogo(a)</strong> ou <strong>neuropsicólogo(a)</strong>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL BASE PSICOLÓGICA -->
+  <div class="modal-backdrop" id="info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Sobre a base psicológica deste teste</h2>
+        <button type="button" class="close-btn" id="btn-close-modal" aria-label="Fechar janela">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          O <strong>Radar Neurodivergente</strong> foi desenhado para ser divertido, respeitoso e
+          identificável, mas suas 20 situações cotidianas foram estruturadas a partir de cinco
+          dimensões amplamente estudadas na psicologia e na neuropsicologia contemporânea:
+        </p>
+        <ul>
+          <li>
+            <strong>Comunicação &amp; Entrelinhas:</strong> baseada nos critérios de comunicação social
+            do <em>DSM-5-TR</em> e no <em>AQ (Autism-Spectrum Quotient, Baron-Cohen et al.)</em>.
+          </li>
+          <li>
+            <strong>Radar Sensorial:</strong> inspirada nos itens de hiper/hiporreatividade sensorial
+            do <em>RAADS-R (Ritvo et al.)</em> e do <em>DSM-5-TR</em>.
+          </li>
+          <li>
+            <strong>Rotinas &amp; Previsibilidade:</strong> ligada à necessidade de previsibilidade,
+            regulação por rotinas e custo de transição entre tarefas.
+          </li>
+          <li>
+            <strong>Hiperfoco &amp; Profundidade:</strong> fundamentada na teoria do <em>Monotropismo</em>
+            (Dinah Murray et al.) e nos interesses intensos e detalhistas.
+          </li>
+          <li>
+            <strong>Bateria Social &amp; Camuflagem (Masking):</strong> baseada no <em>CAT-Q
+            (Camouflaging Autistic Traits Questionnaire, Hull et al.)</em>, muito relevante para
+            identificar traços em adultos.
+          </li>
+        </ul>
+        <p class="modal-note">
+          Este site funciona 100% no seu navegador: suas respostas <strong>não são enviadas nem salvas</strong>
+          em nenhum servidor.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>
+      Feito com carinho, ciência acessível e zero julgamento • Seus dados ficam só no seu navegador.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
